@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Event builder{% endblock %}</title>
+
+    <!--    TODO update favicon - Ensure the file exists in static/images/-->
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}"/>
+
+    <!-- Open Graph -->
+    <!--    TODO update this section - Add your final production website brand name and description -->
+    <meta property="og:title" content="Event Builder"/>
+    <meta property="og:description"
+          content="an event planning tool for logistics with smart automation, real-time staff notifications, and deep performance analytics."/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="{{ request.url }}"/>
+    <!--    TODO Update share image - Create a 1200x630px image in static/images/ for social media previews-->
+    <meta property="og:image"
+          content="{{ url_for('static', filename='images/share_image.png', _external=True) }}"/>
+
+    <!--    TODO update the twitter share card section - Verify descriptions match your marketing text and add a @handle if needed -->
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Event Builder">
+    <meta name="twitter:description"
+          content="an event planning tool for logistics with smart automation, real-time staff notifications, and deep performance analytics.">
+    <meta name="twitter:image"
+          content="{{ url_for('static', filename='images/share_image.png', _external=True) }}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- App CSS -->
+    <!--    TODO build out base.css - Create file in static/css/ for core global styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <!--    TODO build out components.css - Create file in static/css/ for reusable ui components -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<!--    TODO build header partial - Add your logo and nav items inside templates/partials/_header.html -->
+{% include "partials/_header.html" %}
+
+<main class="container flex-grow-1 py-3">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} mt-2 alert-dismissible fade show" role="alert">
+        {{ message|replace('\n', '<br>')|safe }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<!--    TODO build footer partial - Add links and copyright details inside templates/partials/_footer.html -->
+{% include "partials/_footer.html" %}
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
+<!-- App JS -->
+<!--TODO update this script - Create file in static/js/base.js for your global app logic and element event listeners-->
+<script src="{{ url_for('static', filename='js/base.js') }}"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

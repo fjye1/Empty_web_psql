@@ -1,0 +1,12 @@
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+{% endblock %}
+<header>
+    <nav>
+        <h1>Project Name</h1>
+        <ul>
+            <li><a href="{{ url_for('home.index') }}" class="btn">Create</a></li>
+
+        </ul>
+    </nav>
+</header>
